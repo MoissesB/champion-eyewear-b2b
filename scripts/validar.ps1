@@ -423,7 +423,7 @@ if (Test-Path -LiteralPath $homeScriptPath -PathType Leaf) {
 $requestPath = Join-Path $repoRoot "assets/request.js"
 if (Test-Path -LiteralPath $requestPath -PathType Leaf) {
   $requestText = [System.IO.File]::ReadAllText($requestPath, $utf8)
-  foreach ($requiredPattern in @('MINIMUM_UNITS\s*=\s*24', 'data-request-pdf', 'data-request-whatsapp', 'data-request-email', 'orderNumber', 'innova-logo\.png', 'addContainedImage', 'trimmedCanvas', 'adjunte manualmente', 'pdfFileName\(\)', 'csvFileName\(\)', 'phoneCountryCode', 'renderPhoneField', 'renderCountryCombobox', 'normalizeCountryCode', 'validPhoneWithPrefix', 'fullClientPhone')) {
+  foreach ($requiredPattern in @('MINIMUM_UNITS\s*=\s*24', 'data-request-pdf', 'data-request-submit', 'champion.confirm', 'orderNumber', 'innova-logo\.png', 'addContainedImage', 'trimmedCanvas', 'pdfFileName\(\)', 'phoneCountryCode', 'renderPhoneField', 'renderCountryCombobox', 'normalizeCountryCode', 'validPhoneWithPrefix', 'fullClientPhone')) {
     if ($requestText -notmatch $requiredPattern) { $failures.Add("assets/request.js: falta requisito $requiredPattern") | Out-Null }
   }
   if ($requestText -notmatch 'ensurePdfLibrary' -or $requestText -notmatch 'jspdf\.umd\.min\.js') { $failures.Add("assets/request.js: falta la carga diferida del generador PDF") | Out-Null }
@@ -541,8 +541,7 @@ if (Test-Path -LiteralPath $productScriptPath -PathType Leaf) {
   $productScript = [System.IO.File]::ReadAllText($productScriptPath, $utf8)
   if ($productScript -notmatch 'data-gallery-zoom') { $failures.Add("assets/product.js: faltan controles de zoom") | Out-Null }
   if ($productScript -notmatch 'pointermove' -or $productScript -notmatch '--zoom-x' -or $productScript -notmatch '--zoom-y') { $failures.Add("assets/product.js: falta el seguimiento panorámico del cursor") | Out-Null }
-  if ($productScript -notmatch 'orderWhatsapp' -or $productScript -notmatch 'orderEmail') { $failures.Add("assets/product.js: faltan botones de pedido por WhatsApp y correo") | Out-Null }
-  if (($productScript | Select-String -Pattern 'order-action-icon' -AllMatches).Matches.Count -lt 2) { $failures.Add("assets/product.js: faltan los iconos en las acciones de pedido") | Out-Null }
+  if ($productScript -match 'orderWhatsapp|orderEmail|data-order-channel' -or $requestText -match 'data-request-whatsapp|data-request-email|mailto:|wa\.me') { $failures.Add("El pedido debe enviarse solo desde el carrito") }
   if ($productScript -notmatch '--variant-swatch' -or $productScript -notmatch 'currentColorVariant') { $failures.Add("assets/product.js: faltan las muestras de color para las variantes") | Out-Null }
   if ($productScript -notmatch 'mobile-product-order-bar' -or $productScript -notmatch 'mobileProductQuantity') { $failures.Add("assets/product.js: falta la barra móvil anclada para añadir productos") | Out-Null }
   if ($productScript -notmatch 'data-gallery-zoom-menu' -or $productScript -notmatch 'maximum = mobileZoom\(\) \? 7 : 3' -or $productScript -notmatch 'pinchStartDist' -or $productScript -notmatch 'panX' -or $productScript -notmatch 'setPointerCapture') { $failures.Add("assets/product.js: falta el zoom móvil basado en la ficha original") | Out-Null }
@@ -558,7 +557,7 @@ if (Test-Path -LiteralPath $productScriptPath -PathType Leaf) {
 $stylesPath = Join-Path $repoRoot "assets/styles.css"
 if (Test-Path -LiteralPath $stylesPath -PathType Leaf) {
   $stylesText = [System.IO.File]::ReadAllText($stylesPath, $utf8)
-  if ($stylesText -notmatch '(?s)\.product-request-box\s*>\s*\.product-order-actions\s*\{.*?grid-template-columns:\s*1fr\s*;') { $failures.Add("assets/styles.css: las acciones de pedido no están apiladas") | Out-Null }
+  if ($stylesText -notmatch '#requestConfirm' -or $stylesText -match '\.product-order-actions') { $failures.Add("assets/styles.css: revisar acciones del carrito") | Out-Null }
   if ($stylesText -notmatch '(?s)\.variant-picker\s+a\s*\{.*?border-radius:\s*50%\s*;') { $failures.Add("assets/styles.css: las variantes no se muestran como burbujas de color") | Out-Null }
   if ($stylesText -notmatch 'aspect-ratio:\s*16\s*/\s*9' -or $stylesText -notmatch '\.filter-panel' -or $stylesText -notmatch '\.facet-grid' -or $stylesText -notmatch '\.facet-choice-color') { $failures.Add("assets/styles.css: faltan el video panorámico o el panel compacto de filtros") | Out-Null }
   if ($stylesText -notmatch '(?s)\.sound-toggle\s*\{[^}]*position:\s*static' -or $stylesText -match '(?s)\.sound-toggle\s*\{[^}]*position:\s*absolute') { $failures.Add("assets/styles.css: el botón de sonido vuelve a superponerse al video") | Out-Null }
