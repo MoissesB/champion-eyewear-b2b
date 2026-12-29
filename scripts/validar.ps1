@@ -423,7 +423,7 @@ if (Test-Path -LiteralPath $homeScriptPath -PathType Leaf) {
 $requestPath = Join-Path $repoRoot "assets/request.js"
 if (Test-Path -LiteralPath $requestPath -PathType Leaf) {
   $requestText = [System.IO.File]::ReadAllText($requestPath, $utf8)
-  foreach ($requiredPattern in @('MINIMUM_UNITS\s*=\s*24', 'data-request-pdf', 'data-request-submit', 'champion.confirm', 'orderNumber', 'innova-logo\.png', 'addContainedImage', 'trimmedCanvas', 'pdfFileName\(\)', 'phoneCountryCode', 'renderPhoneField', 'renderCountryCombobox', 'normalizeCountryCode', 'validPhoneWithPrefix', 'fullClientPhone')) {
+  foreach ($requiredPattern in @('MINIMUM_UNITS\s*=\s*24', 'data-request-pdf', 'data-request-submit', 'champion.submit', 'orderNumber', 'innova-logo\.png', 'addContainedImage', 'trimmedCanvas', 'pdfFileName\(\)', 'phoneCountryCode', 'renderPhoneField', 'renderCountryCombobox', 'normalizeCountryCode', 'validPhoneWithPrefix', 'fullClientPhone')) {
     if ($requestText -notmatch $requiredPattern) { $failures.Add("assets/request.js: falta requisito $requiredPattern") | Out-Null }
   }
   if ($requestText -notmatch 'ensurePdfLibrary' -or $requestText -notmatch 'jspdf\.umd\.min\.js') { $failures.Add("assets/request.js: falta la carga diferida del generador PDF") | Out-Null }
@@ -557,7 +557,7 @@ if (Test-Path -LiteralPath $productScriptPath -PathType Leaf) {
 $stylesPath = Join-Path $repoRoot "assets/styles.css"
 if (Test-Path -LiteralPath $stylesPath -PathType Leaf) {
   $stylesText = [System.IO.File]::ReadAllText($stylesPath, $utf8)
-  if ($stylesText -notmatch '#requestConfirm' -or $stylesText -match '\.product-order-actions') { $failures.Add("assets/styles.css: revisar acciones del carrito") | Out-Null }
+  if ($requestText -match 'requestConfirm|champion.confirm|champion.start' -or $stylesText -match '\.product-order-actions') { $failures.Add("assets/styles.css: revisar acciones del carrito") | Out-Null }
   if ($stylesText -notmatch '(?s)\.variant-picker\s+a\s*\{.*?border-radius:\s*50%\s*;') { $failures.Add("assets/styles.css: las variantes no se muestran como burbujas de color") | Out-Null }
   if ($stylesText -notmatch 'aspect-ratio:\s*16\s*/\s*9' -or $stylesText -notmatch '\.filter-panel' -or $stylesText -notmatch '\.facet-grid' -or $stylesText -notmatch '\.facet-choice-color') { $failures.Add("assets/styles.css: faltan el video panorámico o el panel compacto de filtros") | Out-Null }
   if ($stylesText -notmatch '(?s)\.sound-toggle\s*\{[^}]*position:\s*static' -or $stylesText -match '(?s)\.sound-toggle\s*\{[^}]*position:\s*absolute') { $failures.Add("assets/styles.css: el botón de sonido vuelve a superponerse al video") | Out-Null }

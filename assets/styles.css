@@ -2044,17 +2044,6 @@ h3 {
   color: #fff;
 }
 
-#requestConfirm {
-  width: min(420px, 94vw);
-  border: 0;
-  border-radius: 18px;
-  padding: 24px;
-  color: var(--champion-blue);
-}
-#requestConfirm::backdrop { background: #101933aa; }
-#requestConfirm p { margin: 12px 0; line-height: 1.5; }
-#requestConfirm button { margin: 6px 6px 0 0; padding: 12px; border: 1px solid var(--champion-blue); border-radius: 10px; background: white; color: var(--champion-blue); }
-#requestConfirm [data-confirm-request] { background: var(--champion-blue); color: white; }
 .request-actions button { font-size: .86rem; }
 
 .request-actions button:disabled {

@@ -22,12 +22,12 @@
 
   const copy = {
     es: {
-      fab: 'Mi pedido', fabAria: 'Abrir mi pedido Champion', kicker: 'Selección profesional', title: 'Pedido Champion para revisión', intro: 'Seleccione todos los productos y cantidades. Innova revisará la óptica, confirmará disponibilidad, realizará el cobro y coordinará el envío.', close: 'Cerrar pedido', requestNumber: 'Pedido', references: 'referencias', reference: 'referencia', units: 'piezas', unit: 'pieza', minimum: 'Mínimo 24 piezas', ready: 'La selección ya cumple el mínimo de 24 piezas.', remaining: 'Faltan {count} piezas para completar el mínimo de 24 piezas.', quantity: 'Cantidad', remove: 'Quitar', emptyTitle: 'Todavía no ha seleccionado productos.', emptyText: 'Vaya al catálogo, abra una montura o lente de sol y pulse “Añadir a mi pedido”. Puede combinar modelos hasta llegar a 24 piezas.', goCatalog: 'Ir a seleccionar productos', clientTitle: 'Datos de la óptica', clientIntro: 'Complete todos los campos obligatorios. Estos datos se incluirán en el PDF para su óptica e Innova.', name: 'Nombre y apellido', company: 'Empresa / razón social', optical: 'Nombre de la óptica', email: 'Correo profesional', phonePrefix: 'Prefijo internacional', phone: 'Número telefónico', city: 'Ciudad', country: 'País o región', notes: 'Observaciones', namePh: 'Nombre del contacto', companyPh: 'Razón social', opticalPh: 'Nombre comercial', emailPh: 'nombre@empresa.com', phonePh: 'Número sin prefijo', cityPh: 'Ciudad', countryPh: 'País o región', notesPh: 'Surtido, fecha requerida o comentarios…', requiredHelp: 'Para habilitar el envío faltan: {fields}.', invalidEmail: 'Escriba un correo profesional válido.', invalidPhone: 'Selecciona un prefijo y escribe un número telefónico válido.', readyHelp: 'Pedido completo y listo para enviar.', pdf: 'Descargar PDF de mi pedido', emailAction: 'Enviar solicitud con PDF', actionNote: 'Recibirá un código para confirmar su correo. Al confirmarlo, Innova y su óptica recibirán el PDF.', noItems: 'Seleccione productos antes de continuar.', incomplete: 'Complete los datos obligatorios y llegue a 24 piezas.', pdfDownloaded: 'PDF del pedido descargado', pdfUnavailable: 'No se pudo generar el PDF. Inténtelo de nuevo.',
+      fab: 'Mi pedido', fabAria: 'Abrir mi pedido Champion', kicker: 'Selección profesional', title: 'Pedido Champion para revisión', intro: 'Seleccione todos los productos y cantidades. Innova revisará la óptica, confirmará disponibilidad, realizará el cobro y coordinará el envío.', close: 'Cerrar pedido', requestNumber: 'Pedido', references: 'referencias', reference: 'referencia', units: 'piezas', unit: 'pieza', minimum: 'Mínimo 24 piezas', ready: 'La selección ya cumple el mínimo de 24 piezas.', remaining: 'Faltan {count} piezas para completar el mínimo de 24 piezas.', quantity: 'Cantidad', remove: 'Quitar', emptyTitle: 'Todavía no ha seleccionado productos.', emptyText: 'Vaya al catálogo, abra una montura o lente de sol y pulse “Añadir a mi pedido”. Puede combinar modelos hasta llegar a 24 piezas.', goCatalog: 'Ir a seleccionar productos', clientTitle: 'Datos de la óptica', clientIntro: 'Complete todos los campos obligatorios. Estos datos se incluirán en el PDF para su óptica e Innova.', name: 'Nombre y apellido', company: 'Empresa / razón social', optical: 'Nombre de la óptica', email: 'Correo profesional', phonePrefix: 'Prefijo internacional', phone: 'Número telefónico', city: 'Ciudad', country: 'País o región', notes: 'Observaciones', namePh: 'Nombre del contacto', companyPh: 'Razón social', opticalPh: 'Nombre comercial', emailPh: 'nombre@empresa.com', phonePh: 'Número sin prefijo', cityPh: 'Ciudad', countryPh: 'País o región', notesPh: 'Surtido, fecha requerida o comentarios…', requiredHelp: 'Para habilitar el envío faltan: {fields}.', invalidEmail: 'Escriba un correo profesional válido.', invalidPhone: 'Selecciona un prefijo y escribe un número telefónico válido.', readyHelp: 'Pedido completo y listo para enviar.', pdf: 'Descargar PDF de mi pedido', emailAction: 'Enviar solicitud con PDF', actionNote: 'Innova y su óptica recibirán una copia del PDF por correo.', noItems: 'Seleccione productos antes de continuar.', incomplete: 'Complete los datos obligatorios y llegue a 24 piezas.', pdfDownloaded: 'PDF del pedido descargado', pdfUnavailable: 'No se pudo generar el PDF. Inténtelo de nuevo.',
       missingNames: { name: 'nombre', company: 'empresa', optical: 'óptica', email: 'correo', phoneCountryCode: 'prefijo internacional', phone: 'número telefónico', city: 'ciudad', country: 'país' },
       pdfTitle: 'PEDIDO CHAMPION PARA REVISIÓN', pdfFor: 'Documento para la óptica', clientData: 'DATOS DEL CLIENTE', selection: 'PRODUCTOS DEL PEDIDO', summary: 'RESUMEN DEL PEDIDO', referenceTitle: 'SIGUIENTES PASOS', totalReferences: 'Referencias', totalUnits: 'Piezas', minimumLabel: 'Mínimo inicial', finalNote: 'Innova revisará la óptica y la disponibilidad, realizará el cobro y coordinará el envío con el cliente. No se ofrece envío gratuito. Este documento no es una factura ni un pedido confirmado.', model: 'Modelo', color: 'Color', sku: 'SKU', collection: 'Colección', material: 'Material', measurements: 'Medidas', page: 'Página'
     },
     en: {
-      fab: 'My order', fabAria: 'Open my Champion order', kicker: 'Professional selection', title: 'Champion order for review', intro: 'Select all products and quantities. Innova will review the optical store, confirm availability, process payment and coordinate shipping.', close: 'Close order', requestNumber: 'Order', references: 'references', reference: 'reference', units: 'pieces', unit: 'piece', minimum: '24-piece minimum', ready: 'The selection meets the 24-piece minimum.', remaining: '{count} more pieces are needed to reach the 24-piece minimum.', quantity: 'Quantity', remove: 'Remove', emptyTitle: 'You have not selected any products yet.', emptyText: 'Go to the catalog, open an optical frame or sunglass and click “Add to my order”. You may combine models until you reach 24 pieces.', goCatalog: 'Select products', clientTitle: 'Optical-store details', clientIntro: 'Complete every required field. These details will appear in the PDF for your optical store and Innova.', name: 'Full name', company: 'Company / legal name', optical: 'Optical-store name', email: 'Professional email', phonePrefix: 'International prefix', phone: 'Phone number', city: 'City', country: 'Country or region', notes: 'Notes', namePh: 'Contact name', companyPh: 'Legal company name', opticalPh: 'Trading name', emailPh: 'name@company.com', phonePh: 'Number without prefix', cityPh: 'City', countryPh: 'Country or region', notesPh: 'Assortment, required date or comments…', requiredHelp: 'To enable sending, complete: {fields}.', invalidEmail: 'Enter a valid professional email.', invalidPhone: 'Select an international prefix and enter a valid phone number.', readyHelp: 'The complete order is ready to send.', pdf: 'Download my order PDF', emailAction: 'Send request with PDF', actionNote: 'Confirm your email with the code we send you. Innova and your optical store will then receive the PDF.', noItems: 'Select products before continuing.', incomplete: 'Complete all required details and reach 24 pieces.', pdfDownloaded: 'Order PDF downloaded', pdfUnavailable: 'The PDF could not be generated. Please try again.',
+      fab: 'My order', fabAria: 'Open my Champion order', kicker: 'Professional selection', title: 'Champion order for review', intro: 'Select all products and quantities. Innova will review the optical store, confirm availability, process payment and coordinate shipping.', close: 'Close order', requestNumber: 'Order', references: 'references', reference: 'reference', units: 'pieces', unit: 'piece', minimum: '24-piece minimum', ready: 'The selection meets the 24-piece minimum.', remaining: '{count} more pieces are needed to reach the 24-piece minimum.', quantity: 'Quantity', remove: 'Remove', emptyTitle: 'You have not selected any products yet.', emptyText: 'Go to the catalog, open an optical frame or sunglass and click “Add to my order”. You may combine models until you reach 24 pieces.', goCatalog: 'Select products', clientTitle: 'Optical-store details', clientIntro: 'Complete every required field. These details will appear in the PDF for your optical store and Innova.', name: 'Full name', company: 'Company / legal name', optical: 'Optical-store name', email: 'Professional email', phonePrefix: 'International prefix', phone: 'Phone number', city: 'City', country: 'Country or region', notes: 'Notes', namePh: 'Contact name', companyPh: 'Legal company name', opticalPh: 'Trading name', emailPh: 'name@company.com', phonePh: 'Number without prefix', cityPh: 'City', countryPh: 'Country or region', notesPh: 'Assortment, required date or comments…', requiredHelp: 'To enable sending, complete: {fields}.', invalidEmail: 'Enter a valid professional email.', invalidPhone: 'Select an international prefix and enter a valid phone number.', readyHelp: 'The complete order is ready to send.', pdf: 'Download my order PDF', emailAction: 'Send request with PDF', actionNote: 'Innova and your optical store will each receive a PDF by email.', noItems: 'Select products before continuing.', incomplete: 'Complete all required details and reach 24 pieces.', pdfDownloaded: 'Order PDF downloaded', pdfUnavailable: 'The PDF could not be generated. Please try again.',
       missingNames: { name: 'name', company: 'company', optical: 'optical store', email: 'email', phoneCountryCode: 'international prefix', phone: 'phone', city: 'city', country: 'country' },
       pdfTitle: 'CHAMPION ORDER FOR REVIEW', pdfFor: 'Document for the optical store', clientData: 'CLIENT DETAILS', selection: 'ORDER PRODUCTS', summary: 'ORDER SUMMARY', referenceTitle: 'NEXT STEPS', totalReferences: 'References', totalUnits: 'Pieces', minimumLabel: 'Initial minimum', finalNote: 'Innova will review the optical store and availability, process payment and coordinate shipping with the customer. Free shipping is not offered. This document is not an invoice or a confirmed order.', model: 'Model', color: 'Color', sku: 'SKU', collection: 'Collection', material: 'Material', measurements: 'Measurements', page: 'Page'
     }
@@ -58,21 +58,17 @@
   }
 
   Object.assign(copy.es, {
-    confirmTitle: 'Confirme su correo', confirmCode: 'Código de seis cifras',
-    confirmButton: 'Confirmar y enviar', invalidCode: 'Código incorrecto o vencido. Revise el correo o solicite otro código.',
     pending: 'Procesando solicitud…', sent: 'Solicitud registrada. El servicio aceptó las dos copias con PDF.',
     partial: 'Solicitud registrada. Una o ambas copias están pendientes de confirmación. Consulte con Innova antes de repetirla.',
     failed: 'No se pudo confirmar la solicitud. Conserve su selección y vuelva a intentarlo.',
-    limit: 'Espere un minuto antes de solicitar otro código.',
+    limit: 'Espere antes de volver a enviar la solicitud.',
     readyHelp: 'Su selección está lista para revisión.'
   });
   Object.assign(copy.en, {
-    confirmTitle: 'Confirm your email', confirmCode: 'Six-digit code',
-    confirmButton: 'Confirm and send', invalidCode: 'Incorrect or expired code. Check your email or request a new code.',
     pending: 'Processing request…', sent: 'Request registered. The mail service accepted both PDF copies.',
     partial: 'Request registered. One or both copies are pending confirmation. Check with Innova before repeating this request.',
     failed: 'We could not confirm the request. Keep your selection and try again.',
-    limit: 'Wait one minute before requesting another code.',
+    limit: 'Please wait before submitting again.',
     readyHelp: 'Your selection is ready for review.'
   });
 
@@ -161,14 +157,6 @@
             <p class="request-note" id="mailReceipt" role="status" hidden></p>
             <p class="request-note">${escapeHtml(tr('actionNote'))}</p>
           </div>
-          <dialog id="requestConfirm" aria-labelledby="requestConfirmTitle">
-            <h3 id="requestConfirmTitle">${escapeHtml(tr('confirmTitle'))}</h3>
-            <p id="requestConfirmInfo"></p>
-            <label class="field">${escapeHtml(tr('confirmCode'))}<input inputmode="numeric" autocomplete="one-time-code" maxlength="6" id="requestCode"></label>
-            <p role="status" id="requestConfirmStatus"></p>
-            <button type="button" data-confirm-request>${escapeHtml(tr('confirmButton'))}</button>
-            <button type="button" data-cancel-request>${escapeHtml(tr('close'))}</button>
-          </dialog>
         </div>
       </aside>`;
   }
@@ -252,8 +240,6 @@
       const removeButton = event.target.closest('[data-request-remove]'); if (removeButton) { remove(removeButton.dataset.requestRemove); return; }
       if (event.target.closest('[data-request-pdf]')) downloadPdf();
       if (event.target.closest('[data-request-submit]')) submitRequest();
-      if (event.target.closest('[data-confirm-request]')) submitRequest(true);
-      if (event.target.closest('[data-cancel-request]')) document.getElementById('requestConfirm').close();
       if (event.target.closest('[data-promo-apply]')) applyPromo();
       if (event.target.closest('[data-promo-remove]')) removePromo();
     });
@@ -270,7 +256,7 @@
       const field = event.target.closest('#clientForm [name]'); if (!field || !(field.name in defaultClient)) return;
       state.client[field.name] = field.value; saveState(); updateReadiness();
     });
-    document.addEventListener('keydown', (event) => { if (pdfBusy) { if (event.key === 'Escape') event.preventDefault(); return; } if (event.key === 'Escape' && !document.getElementById('requestConfirm')?.open && !event.target.closest?.('[data-phone-search], [data-country-search]')) closeDrawer(); });
+    document.addEventListener('keydown', (event) => { if (pdfBusy) { if (event.key === 'Escape') event.preventDefault(); return; } if (event.key === 'Escape' && !event.target.closest?.('[data-phone-search], [data-country-search]')) closeDrawer(); });
   }
 
   function openDrawer(trigger) {
@@ -475,17 +461,11 @@
   }
 
 let sending = false;
-  async function submitRequest(confirm = false) {
+  async function submitRequest() {
     if (sending || pdfBusy || !guardReady()) return;
-    const dialog = document.getElementById('requestConfirm');
     const receipt = document.getElementById('mailReceipt');
-    const feedback = confirm ? document.getElementById('requestConfirmStatus') : receipt;
-    const code = document.getElementById('requestCode').value.trim();
-    if (confirm && !/^\d{6}$/.test(code)) {
-      feedback.textContent = tr('invalidCode');
-      return;
-    }
-    const button = document.querySelector(confirm ? '[data-confirm-request]' : '[data-request-submit]');
+    const feedback = receipt;
+    const button = document.querySelector('[data-request-submit]');
     sending = button.disabled = true;
     feedback.hidden = false;
     feedback.textContent = tr('pending');
@@ -495,40 +475,32 @@ let sending = false;
       const client = { ...state.client, phone: fullClientPhone() };
       const payload = { items, client, lang: lang(), specialCode: state.specialCode };
       const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(JSON.stringify(payload)));
-      const key = 'champion-request:' + Array.from(new Uint8Array(digest)).join('-');
+      const key = 'champion-request-v2:' + Array.from(new Uint8Array(digest)).join('-');
       const attempt = JSON.parse(localStorage.getItem(key) || 'null') || { id: crypto.randomUUID() };
       localStorage.setItem(key, JSON.stringify(attempt));
       if (attempt.receipt) {
         receipt.textContent = attempt.receipt;
         receipt.hidden = false;
-        dialog.close();
         return;
       }
-      const response = await fetch('https://script.google.com/macros/s/AKfycby35lyX_J46eVsESorraFqFBWEwPDGAN4WR88w6aBXzmKI3DvskHyjaS7KLDWU_EcmJ/exec', {
-        method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+      const session = sessionStorage.getItem('champion-session') || crypto.randomUUID();
+      sessionStorage.setItem('champion-session', session);
+      const response = await fetch('https://meta.champion-innova.com/api/champion-request', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
         credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store',
-        body: JSON.stringify({ ...payload, id: attempt.id, action: confirm ? 'champion.confirm' : 'champion.start', code: confirm ? code : '' }),
+        body: JSON.stringify({ ...payload, id: attempt.id, action: 'champion.submit', session }),
         signal: AbortSignal.timeout(60000)
       });
       const reply = await response.json();
       if (!reply.ok) {
-        feedback.textContent = tr(reply.error === 'invalid_or_expired' ? 'invalidCode' : reply.error === 'try_later' ? 'limit' : 'failed');
-        return;
-      }
-      if (!confirm && reply.result.challenge) {
-        document.getElementById('requestConfirmInfo').textContent = client.email;
-        document.getElementById('requestCode').value = '';
-        document.getElementById('requestConfirmStatus').textContent = '';
-        receipt.hidden = true;
-        dialog.showModal();
+        feedback.textContent = tr(reply.error === 'try_later' ? 'limit' : 'failed');
         return;
       }
       const result = reply.result;
-      if (!result.reference) throw Error('missing receipt');
-      const complete = result.team === 'accepted' && result.customer === 'accepted';
+      if (!response.ok || !result.reference) throw Error('missing receipt');
+      const complete = result.pdf === 'ready' && result.team === 'accepted' && result.customer === 'accepted';
       attempt.receipt = tr(complete ? 'sent' : 'partial') + ' ' + result.reference;
       localStorage.setItem(key, JSON.stringify(attempt));
-      dialog.close();
       receipt.hidden = false;
       receipt.textContent = attempt.receipt;
       receipt.scrollIntoView({ block: 'nearest' });
