@@ -12,7 +12,7 @@
       const target = new URL('./product-consumer.html', location.href);
       target.search = location.search;
       target.searchParams.delete('audience');
-      target.hash = location.hash === '#productContact' ? '#findOptics' : location.hash;
+      target.hash = ['#productContact', '#findOptics'].includes(location.hash) ? '' : location.hash;
       location.replace(target.href);
     }
   </script>
