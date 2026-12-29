@@ -2454,82 +2454,12 @@ h3 {
   text-decoration: none;
 }
 
-.optics-locator-section {
-  padding: 64px 24px 100px;
-  scroll-margin-top: 160px;
-  background: #f4f6fb;
-}
-.optics-locator-inner {
-  display: grid;
-  grid-template-columns: minmax(250px, .85fr) minmax(0, 1.15fr);
-  align-items: start;
-  gap: 48px;
-}
-.optics-locator-inner h2 {
-  margin: 12px 0;
-  color: var(--champion-blue);
-  font: 800 clamp(2.3rem, 4vw, 4rem)/1 'Barlow Condensed', sans-serif;
-  text-transform: uppercase;
-}
-.optics-locator-inner p { color: #475467; line-height: 1.6; }
-.optics-locator-controls {
-  display: grid;
-  gap: 10px;
-  padding: 24px;
-  border: 1px solid #d5d9e5;
-  border-radius: 18px;
-  background: #fff;
-}
-.optics-locator-controls label { color: var(--champion-blue); font-size: .76rem; font-weight: 800; }
-.optics-locator-controls select,
-.optics-locator-controls input {
-  width: 100%;
-  min-height: 48px;
-  padding: 10px 14px;
-  border: 1px solid #c7ccda;
-  border-radius: 10px;
-  background: #fff;
-  color: #101828;
-}
-.optics-locator-controls .button { margin-top: 10px; }
-.optics-search-status { min-height: 1.4em; color: #b42318!important; font-size: .82rem; }
-.optics-locator-note { font-size: .82rem; }
-.consumer-optics-bar {
-  position: fixed;
-  z-index: 1100;
-  right: 20px;
-  bottom: 20px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 7px 7px 7px 18px;
-  border: 1px solid #d5d9e5;
-  border-radius: 999px;
-  background: #fff;
-  box-shadow: 0 12px 38px #0a123033;
-}
-.consumer-optics-bar span { color: var(--champion-blue); font-size: .78rem; font-weight: 900; }
-.consumer-optics-bar .button { min-height: 46px; padding: 10px 17px; font-size: .68rem; }
 @media (max-width: 680px) {
   .product-contact-section { padding: 38px 16px 100px; }
   .product-audience-actions { grid-template-columns: 1fr; }
   .product-contact-inner { grid-template-columns: 1fr; gap: 20px; }
   .product-contact-frame { grid-column: 1; height: 660px; }
   .product-contact-fallback { grid-column: 1; }
-  .optics-locator-section { padding: 42px 16px 110px; }
-  .optics-locator-inner { grid-template-columns: 1fr; gap: 24px; }
-  .optics-locator-controls { padding: 18px; }
-  .consumer-optics-bar {
-    right: 0;
-    bottom: 0;
-    left: 0;
-    justify-content: center;
-    padding: 9px 12px calc(9px + env(safe-area-inset-bottom));
-    border-radius: 0;
-  }
-  .consumer-optics-bar span { display: none; }
-  .consumer-optics-bar .button { width: 100%; min-height: 48px; }
-  body[data-audience="b2c"][data-page="product"] { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 }
 
 .product-loading,
@@ -4544,3 +4474,5 @@ body[data-page="blog-article"] {
     width: 100%;
   }
 }
+
+body[data-audience="b2c"] .product-audience-actions { grid-template-columns: 1fr; }

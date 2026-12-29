@@ -138,7 +138,7 @@
     const b2c = window.ChampionAudience?.getProfile?.() === 'b2c';
     const detailUrl = `../../${i18n.language}/${b2c ? 'b2c' : 'b2b'}/modelos/${encodeURIComponent(product.id)}/`;
     const action = b2c
-      ? `<a href="${detailUrl}#findOptics">${i18n.language === 'en' ? 'Find nearby optical stores' : 'Buscar ópticas cercanas'}</a>`
+      ? ''
       : `<button type="button" data-request-add data-product-id="${escapeHtml(product.id)}">${escapeHtml(i18n.t('addRequest'))}</button>`;
     return `
       <article class="product-card${isNewModel(source) ? ' is-new-model' : ''}" data-product-id="${escapeHtml(product.id)}">
@@ -201,8 +201,8 @@
     if (!root || !info) return;
     if (window.ChampionAudience?.getProfile?.() === 'b2c') {
       const personalIntro = i18n.language === 'en'
-        ? 'Explore model photos, colors and technical details. Ask at a nearby optical store in your country about Champion, then confirm availability there.'
-        : 'Explora fotos, colores y fichas técnicas. Consulta en una óptica cercana en tu país por Champion y confirma allí la disponibilidad.';
+        ? 'Explore model photos, colors and technical details.'
+        : 'Explora fotos, colores y fichas técnicas.';
       root.innerHTML = `<div><span class="collection-explainer-label">${escapeHtml(collection === 'all' ? i18n.t('allMasculine') : collection)}</span><h3>${escapeHtml(info.title)}</h3><p>${escapeHtml(personalIntro)}</p></div>`;
       return;
     }

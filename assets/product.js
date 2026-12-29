@@ -40,7 +40,7 @@
       shortDescription: english ? `Explore ${product.displayModel} by Champion in ${product.color}.` : `Explora ${product.displayModel} de Champion en color ${product.color}.`,
       about: {
         p1: english ? `View the images, color variants and technical details for ${product.displayModel}.` : `Consulta las imágenes, variantes de color y ficha técnica de ${product.displayModel}.`,
-        p2: english ? 'Visit a nearby optical store in your country to ask about Champion. Confirm availability of this model and color directly with the store.' : 'Consulta en una óptica cercana en tu país por Champion. Confirma directamente con la óptica la disponibilidad de este modelo y color.',
+        p2: english ? 'Compare the available colors and check the measurements in the technical details.' : 'Compara los colores y revisa las medidas en la ficha técnica.',
         bullets: [],
       },
     };
@@ -161,7 +161,7 @@
   function productCard(source) {
     const product = i18n.localizeProduct(source);
     const action = isB2C()
-      ? `<a href="${detailUrl(product)}#findOptics">${i18n.language === 'en' ? 'Find nearby optical stores' : 'Buscar ópticas cercanas'}</a>`
+      ? ''
       : `<button type="button" data-request-add data-product-id="${escapeHtml(product.id)}">${escapeHtml(i18n.t('addRequest'))}</button>`;
     return `<article class="product-card related-card${isNewModel(source) ? ' is-new-model' : ''}"><a class="product-card-image" href="${detailUrl(product)}"><img src="./${escapeHtml(cardCover(source))}" alt="${escapeHtml(product.displayModel)}" loading="lazy" decoding="async"><span class="product-family-badge">${product.family === 'sun' ? 'Champion Sun' : escapeHtml(product.collection)}</span>${isNewModel(source) ? `<span class="product-new-badge">${i18n.language === 'en' ? 'New model' : 'Modelo nuevo'}</span>` : ''}</a><div class="product-card-body"><div class="product-card-topline"><span>${escapeHtml(product.collection)}</span><span>${escapeHtml(product.variant)}</span></div><h3><a href="${detailUrl(product)}">${escapeHtml(product.displayModel)}</a></h3><p class="product-card-color">${escapeHtml(product.color)}</p><div class="product-card-actions"><a href="${detailUrl(product)}">${escapeHtml(i18n.t('viewDetails'))}</a>${action}</div></div></article>`;
   }
@@ -183,14 +183,14 @@
 
   function mobileOrderBar(product) {
     if (isB2C()) {
-      return `<div class="consumer-optics-bar"><span>${escapeHtml(product.displayModel)}</span><button class="button button-primary" type="button" data-find-optics-open>${i18n.language === 'en' ? 'Find nearby optical stores' : 'Buscar ópticas cercanas'}</button></div>`;
+      return '';
     }
     return `<div class="mobile-product-order-bar"><div class="mobile-order-product"><strong>${escapeHtml(product.displayModel)}</strong><span>${escapeHtml(product.color)}</span></div><label><span class="sr-only">${escapeHtml(i18n.t('requestedQuantity'))}</span><input id="mobileProductQuantity" type="number" min="1" max="9999" value="1" inputmode="numeric" aria-label="${escapeHtml(i18n.t('requestedQuantity'))}"></label><button class="button button-primary" type="button" data-request-add data-product-id="${escapeHtml(product.id)}" data-quantity-target="mobileProductQuantity">${escapeHtml(i18n.t('addRequest'))}</button></div>`;
   }
 
   function productActionBox(product) {
     if (isB2C()) {
-      return `<div class="product-request-box product-interest-box"><span class="eyebrow">${i18n.language === 'en' ? 'Where to find Champion' : 'Dónde encontrar Champion'}</span><h2>${i18n.language === 'en' ? 'Find an optical store near you' : 'Busca una óptica cerca de ti'}</h2><p>${i18n.language === 'en' ? 'Choose your country and city below to search for nearby optical stores. Ask the store whether this Champion model and color are available.' : 'Elige tu país y ciudad abajo para buscar ópticas cercanas. Pregunta allí si tienen disponible este modelo y color Champion.'}</p></div>`;
+      return '';
     }
     return `<div class="product-request-box"><label for="productQuantity">${escapeHtml(i18n.t('requestedQuantity'))}</label><div class="product-order-entry"><input id="productQuantity" type="number" min="1" max="9999" value="1" inputmode="numeric"><button class="button button-primary" type="button" data-request-add data-product-id="${escapeHtml(product.id)}" data-quantity-target="productQuantity">${escapeHtml(i18n.t('addRequest'))}</button></div><button class="request-link" type="button" data-request-open>${escapeHtml(i18n.t('reviewSelection'))}</button><p>${escapeHtml(i18n.t('directConsultationNote'))}</p></div>`;
   }
@@ -200,16 +200,13 @@
     const otherProfile = isB2C() ? 'b2b' : 'b2c';
     const otherUrl = `./${language}/${otherProfile}/modelos/${encodeURIComponent(product.id)}/`;
     const personal = isB2C();
-    const heading = personal
-      ? (language === 'en' ? 'Where to look for this frame' : 'Dónde buscar esta montura')
-      : (language === 'en' ? 'Professional inquiry' : 'Consulta para ópticas y distribuidores');
-    const formLabel = personal
-      ? (language === 'en' ? 'Find nearby optical stores' : 'Buscar ópticas cercanas')
-      : (language === 'en' ? 'Contact as an optical store or distributor' : 'Consultar como óptica o distribuidor');
+    const heading = language === 'en' ? 'Professional inquiry' : 'Consulta para ópticas y distribuidores';
+    const formLabel = language === 'en' ? 'Contact as an optical store or distributor' : 'Consultar como óptica o distribuidor';
     const otherLabel = personal
       ? (language === 'en' ? 'I am an optical store or distributor' : 'Soy óptica o distribuidor')
       : (language === 'en' ? 'I want to explore frames for myself' : 'Quiero ver monturas para mí');
-    return `<div class="product-audience-choices"><h2>${heading}</h2><div class="product-audience-actions"><button class="button button-primary" type="button" ${personal ? 'data-find-optics-open aria-controls="findOptics"' : 'data-product-contact-open aria-controls="productContact" aria-expanded="false"'}>${formLabel}</button><a class="button product-audience-switch" href="${otherUrl}">${otherLabel}</a></div></div>`;
+    const inquiry = personal ? '' : `<button class="button button-primary" type="button" data-product-contact-open aria-controls="productContact" aria-expanded="false">${formLabel}</button>`;
+    return `<div class="product-audience-choices">${personal ? '' : `<h2>${heading}</h2>`}<div class="product-audience-actions">${inquiry}<a class="button product-audience-switch" href="${otherUrl}">${otherLabel}</a></div></div>`;
   }
 
   function updateAudienceChrome() {
@@ -224,7 +221,7 @@
     const announcement = document.querySelector('.product-announcement');
     const requestButton = document.querySelector('.product-header [data-request-open], .product-header [data-interest-open]');
     if (profile === 'b2c') {
-      if (announcement) { announcement.removeAttribute('data-i18n'); announcement.textContent = i18n.language === 'en' ? 'CHAMPION EYEWEAR · Explore styles and ask where to find them' : 'CHAMPION EYEWEAR · Explora modelos y consulta dónde encontrarlos'; }
+      if (announcement) { announcement.removeAttribute('data-i18n'); announcement.textContent = i18n.language === 'en' ? 'CHAMPION EYEWEAR · Explore styles and ask where to find them' : 'CHAMPION EYEWEAR · Explora modelos y colores'; }
       requestButton?.remove();
       const contact = document.querySelector('.product-footer .footer-grid > div:last-child');
       if (contact) {
@@ -233,15 +230,15 @@
         if (heading) { heading.removeAttribute('data-i18n'); heading.textContent = i18n.language === 'en' ? 'Guidance' : 'Orientación'; }
         let note = contact.querySelector('[data-consumer-guidance]');
         if (!note) { note = document.createElement('span'); note.dataset.consumerGuidance = ''; contact.appendChild(note); }
-        note.textContent = i18n.language === 'en' ? 'Ask a nearby optical store in your country about Champion.' : 'Consulta en una óptica cercana en tu país por Champion.';
+        note.textContent = i18n.language === 'en' ? 'Explore the Champion collection.' : 'Explora la colección Champion.';
       }
       const conditions = document.querySelector('[data-i18n="footerConditions"]');
       const minimum = document.querySelector('[data-i18n="footerMinimum"]');
       const mix = document.querySelector('[data-i18n="footerMix"]');
       [conditions, minimum, mix].forEach((node) => node?.removeAttribute('data-i18n'));
-      if (conditions) conditions.textContent = i18n.language === 'en' ? 'Where to find Champion' : 'Dónde encontrar Champion';
-      if (minimum) minimum.textContent = i18n.language === 'en' ? 'Ask at a nearby optical store in your country' : 'Consulta en una óptica cercana en tu país';
-      if (mix) mix.textContent = i18n.language === 'en' ? 'Check model and color availability with the store' : 'Confirma allí la disponibilidad del modelo y color';
+      if (conditions) conditions.textContent = i18n.language === 'en' ? 'Champion Eyewear' : 'Champion Eyewear';
+      if (minimum) minimum.textContent = i18n.language === 'en' ? 'Explore frames and sunglasses' : 'Explora monturas y gafas de sol';
+      if (mix) mix.textContent = i18n.language === 'en' ? 'Compare models and colors' : 'Compara modelos y colores';
       const brandText = document.querySelector('.product-brand span');
       if (brandText) { brandText.removeAttribute('data-i18n'); brandText.textContent = i18n.language === 'en' ? 'Champion models for your style.' : 'Modelos Champion para tu estilo.'; }
       const footerText = document.querySelector('.product-footer [data-i18n="footerText"]');
@@ -254,7 +251,7 @@
         const [kicker, title, intro] = faqHeading.children;
         if (kicker) kicker.textContent = i18n.language === 'en' ? 'Helpful information' : 'Información útil';
         if (title) title.textContent = i18n.language === 'en' ? 'Questions about your Champion frames' : 'Preguntas sobre tus lentes Champion';
-        if (intro) intro.textContent = i18n.language === 'en' ? 'Explore the catalog and confirm details and availability with a nearby optical store.' : 'Explora el catálogo y confirma los detalles y la disponibilidad en una óptica cercana.';
+        if (intro) intro.textContent = i18n.language === 'en' ? 'Explore the catalog and compare models and colors.' : 'Explora el catálogo y compara modelos y colores.';
       }
     }
     const nav = document.querySelector('.product-header nav');
@@ -563,11 +560,11 @@
     const root = document.getElementById('productFaqRoot'); if (!root) return;
     if (isB2C()) {
       const questions = i18n.language === 'en' ? [
-        ['Can I buy these frames on this website?', 'No. This is an informational catalog, with no direct online purchase. Ask at a nearby optical store in your country about Champion.'],
-        ['How do I check a model and color?', 'Use the model and color shown on this page when asking an optical store. The store must confirm whether it has that specific item available.'],
+        ['Can I buy these frames on this website?', 'No. This is an informational catalog, with no direct online purchase. Explore frames and sunglasses about Champion.'],
+        ['How do I check a model and color?', 'The model appears above the color options. Select a color to view that variant.'],
       ] : [
-        ['¿Puedo comprar estas monturas en esta web?', 'No. Este catálogo es informativo y no ofrece compra directa en línea. Consulta en una óptica cercana en tu país por Champion.'],
-        ['¿Cómo confirmo un modelo y color?', 'Indica a la óptica el modelo y color que ves en esta ficha. La óptica debe confirmar si tiene disponible esa referencia.'],
+        ['¿Puedo comprar estas monturas en esta web?', 'No. Este catálogo es informativo y no ofrece compra directa en línea.'],
+        ['¿Cómo confirmo un modelo y color?', 'El modelo aparece sobre las opciones de color. Selecciona un color para ver esa variante.'],
       ];
       root.innerHTML = `<section class="product-faq-group"><h3>${i18n.language === 'en' ? 'For consumers' : 'Para consumidores'}</h3>${questions.map(([question, answer], index) => `<details ${index === 0 ? 'open' : ''}><summary><span>${escapeHtml(question)}</span><span aria-hidden="true">⌄</span></summary><p>${escapeHtml(answer)}</p></details>`).join('')}</section>`;
       return;

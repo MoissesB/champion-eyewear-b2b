@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  const version = 'catalog-seo-20261029-1';
+  const version = 'catalog-seo-20261230-b2c';
   const reviewMode = document.documentElement.hasAttribute('data-champion-review');
   const assetBase = new URL('.', document.currentScript?.src || new URL('./assets/', location.href));
   let ready = false;
@@ -29,7 +29,6 @@
     loading = base
       .then(() => reviewMode ? undefined : (audience?.ensureController?.(audience.getProfile()) || loadScript('./assets/request.min.js')))
       .then(() => loadScript('./assets/home.min.js'))
-      .then(() => audience?.getProfile?.() === 'b2c' ? loadScript('./assets/optics-locator.min.js') : undefined)
       .then(() => {
         ready = true;
       });

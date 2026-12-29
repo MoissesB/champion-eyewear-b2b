@@ -64,11 +64,6 @@
           item_category: product.family, item_category2: product.series, item_variant: product.variant } : {}) }],
       });
     }
-    if (control.matches('[data-find-optics-open]')) track('optics_locator_open', { product_id: document.body.dataset.productId || undefined });
-    if (control.matches('#opticsMapLink') && /^https:\/\/www\.google\.com\/maps\//.test(control.href)) {
-      track('optics_map_open', { product_id: document.body.dataset.productId || undefined,
-        country_code: document.getElementById('opticsCountry')?.value || undefined });
-    }
     if (control.matches('[data-product-contact-open]')) track('professional_contact_open', { product_id: document.body.dataset.productId || undefined });
     if (control.matches('[data-request-open]')) track('order_review_open', { product_id: document.body.dataset.productId || undefined });
     if (control.matches('.product-audience-switch') || /\/(?:b2b|b2c)\/modelos\/[^/]+\/$/.test(href) && productPage) {

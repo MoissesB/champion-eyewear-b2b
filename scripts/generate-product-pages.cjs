@@ -60,7 +60,7 @@ function details(product, language, profile) {
     : (en ? 'Optical stores and distributors can select this reference for an order reviewed by Innova Eyewear.'
       : 'Las ópticas y distribuidoras pueden seleccionar esta referencia para un pedido que revisará Innova Eyewear.');
   const action = consumer
-    ? `<a class="button button-primary" href="#findOptics">${en ? 'Find nearby optical stores' : 'Buscar ópticas cercanas'}</a>`
+    ? ''
     : `<a class="button button-primary" href="./${language}/b2b/#monturas">${en ? 'View professional catalog' : 'Ver catálogo profesional'}</a>`;
   const otherProfile = consumer ? 'b2b' : 'b2c';
   const switchLink = `<a href="./${language}/${otherProfile}/modelos/${product.id}/">${consumer

@@ -44,7 +44,7 @@ for (const url of urls) {
     }
     if (!html.includes('hreflang="es"') || !html.includes('hreflang="en"')) failures.push(`${url}: missing language alternates`);
     if (/href="#[a-z]/i.test(html)) failures.push(`${url}: broken fragment under base URL`);
-    if (parsed.pathname.includes('/b2c/') && /request-loader\.min\.js|id="productContact"/.test(html)) failures.push(`${url}: consumer order/contact controls leaked`);
+    if (parsed.pathname.includes('/b2c/') && /request-loader\.min\.js|id="productContact"|id="findOptics"|href="#findOptics"|optics-locator|Google Maps/.test(html)) failures.push(`${url}: consumer order/contact controls leaked`);
   } else if (/^\/(?:es|en)\/(?:b2b|b2c)\/(?:monturas|lentes-sol|frames|sunglasses)\/$/.test(parsed.pathname)) {
     const family = /\/(?:monturas|frames)\/$/.test(parsed.pathname) ? 'optical' : 'sun';
     const count = family === 'optical' ? 104 : 36;

@@ -166,8 +166,8 @@ foreach ($language in @('es', 'en')) {
   if ($personalHtml -notmatch $videoId -or $personalHtml -notmatch 'href="../b2b/#monturas"') {
     $failures.Add("$language/b2c/index.html: falta el video del idioma o la entrada profesional") | Out-Null
   }
-  if ($personalHtml -notmatch 'id="findOptics"' -or $personalHtml -match 'data-request-open>|data-request-add') {
-    $failures.Add("$language/b2c/index.html: falta el buscador de ópticas o conserva controles de pedido") | Out-Null
+  if ($personalHtml -match 'findOptics|optics-locator|Google Maps' -or $personalHtml -match 'data-request-open>|data-request-add') {
+    $failures.Add("$language/b2c/index.html: conserva buscador de ópticas o controles de pedido") | Out-Null
   }
   if ($professionalHtml -notmatch 'class="b2b-sticky-actions"' -or $professionalHtml -notmatch 'data-request-open>') {
     $failures.Add("$language/b2b/index.html: faltan acciones fijas para ver modelos y preparar pedido") | Out-Null
@@ -291,8 +291,8 @@ if (Test-Path -LiteralPath $productTemplatePath -PathType Leaf) {
 $consumerTemplatePath = Join-Path $repoRoot "product-consumer.html"
 if (Test-Path -LiteralPath $consumerTemplatePath -PathType Leaf) {
   $consumerTemplate = [System.IO.File]::ReadAllText($consumerTemplatePath, $utf8)
-  if ($consumerTemplate -notmatch 'id="findOptics"' -or $consumerTemplate -notmatch 'assets/optics-locator\.min\.js' -or $consumerTemplate -notmatch 'champion-innova\.com/product-consumer\.html\?id=') {
-    $failures.Add("product-consumer.html: falta buscador o canonical de ficha personal") | Out-Null
+  if ($consumerTemplate -match 'id="findOptics"|optics-locator|Google Maps' -or $consumerTemplate -notmatch 'champion-innova\.com/product-consumer\.html\?id=') {
+    $failures.Add("product-consumer.html: conserva buscador o falta canonical de ficha personal") | Out-Null
   }
   if ($consumerTemplate -match 'id="productContact"|data-request-open>|assets/request-loader\.min\.js|id="requestPortal"|id="interestPortal"') {
     $failures.Add("product-consumer.html: conserva formulario o controles de pedido") | Out-Null
