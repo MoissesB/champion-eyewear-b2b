@@ -14,11 +14,30 @@
   const local = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname) || location.protocol === 'file:';
   const route = location.pathname.match(/^\/(es|en)\/(b2b|b2c)\/(?:(modelos)\/([a-z0-9-]+)\/|((?:monturas|lentes-sol|frames|sunglasses))\/)?$/i);
   const productPage = Boolean(route?.[4]) || /\/product(?:-consumer)?\.html$/i.test(location.pathname);
+  const campaign = new URLSearchParams(location.search);
+  const campaignKey = 'champion_ad_model';
+  const advertisedModel = (() => {
+    try {
+      const current = campaign.get(campaignKey)?.toUpperCase();
+      const landedModel = route?.[3] === 'modelos' && /^ch(?:s-)?\d{2}-c\d+$/i.test(route[4])
+        ? route[4].replace(/-c\d+$/i, '').toUpperCase() : undefined;
+      if (route?.[2] === 'b2c' && campaign.get('utm_source') === 'google'
+        && campaign.get('utm_medium') === 'cpc' && landedModel
+        && current === landedModel) {
+        sessionStorage.setItem(campaignKey, current);
+      } else if (route?.[2] === 'b2c' && (campaign.has('utm_source') || campaign.has('gclid'))) {
+        sessionStorage.removeItem(campaignKey);
+      }
+      return route?.[2] === 'b2c' ? sessionStorage.getItem(campaignKey) || undefined : undefined;
+    } catch { return undefined; }
+  })();
   const context = () => ({
     audience: route?.[2] || document.body?.dataset.audience || 'general',
     content_language: route?.[1] || (document.documentElement.lang.toLowerCase().startsWith('en') ? 'en' : 'es'),
     page_type: productPage ? 'product' : route?.[5] ? 'category' : route ? 'catalog' : /\/blog\//.test(location.pathname)
       ? 'article' : /\/blog\.html$/.test(location.pathname) ? 'blog' : 'other',
+    ...(advertisedModel ? { advertised_model: advertisedModel } : {}),
+    ...(route?.[4] ? { viewed_model: route[4].replace(/-c\d+$/i, '').toUpperCase() } : {}),
   });
   const track = (name, parameters = {}) => {
     window.gtag('event', name, { send_to: measurementId, ...context(), ...parameters });
@@ -40,6 +59,7 @@
       const product = window.CHAMPION_CATALOG?.products?.find((item) => item.id === productId);
       track('select_item', {
         item_list_name: source,
+        viewed_model: productId.replace(/-c\d+$/i, '').toUpperCase(),
         items: [{ item_id: productId, ...(product ? { item_name: product.displayModel, item_brand: 'Champion',
           item_category: product.family, item_category2: product.series, item_variant: product.variant } : {}) }],
       });

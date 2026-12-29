@@ -83,7 +83,7 @@ for (const language of ['es', 'en']) for (const audience of ['b2c', 'b2b']) for 
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="stylesheet" href="/assets/category.css?v=category-20261029-1">
   <script type="application/ld+json">${jsonLd(schema)}</script>
-  <script defer src="/assets/analytics.min.js?v=analytics-20261029-1"></script>
+  <script defer src="/assets/analytics.min.js?v=analytics-model-attribution-20261229-1"></script>
   <script defer src="/assets/meta-pixel.min.js?v=meta-pixel-20261027"></script>
 </head>
 <body data-page="category" data-audience="${audience}">
