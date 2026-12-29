@@ -27,7 +27,9 @@ function details(product, language, profile) {
   const en = language === 'en';
   const consumer = profile === 'b2c';
   const color = localized(product.color, language);
-  const material = localized(product.material, language);
+  const rawMaterial = localized(product.material, language);
+  const material = /^(no especificado|not specified|por confirmar|to be confirmed)$/i.test(rawMaterial.trim())
+    ? '' : rawMaterial;
   const kind = en
     ? (product.family === 'sun' ? 'sunglasses' : 'optical frames')
     : (product.family === 'sun' ? 'gafas de sol' : 'montura óptica');

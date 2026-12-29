@@ -39,6 +39,9 @@ for (const url of urls) {
     const id = parsed.pathname.match(/\/modelos\/([^/]+)\//)?.[1];
     if (!html.includes(`data-product-id="${id}"`)) failures.push(`${url}: missing static product ID`);
     if (!html.includes('"@type":"Product"')) failures.push(`${url}: missing Product entity`);
+    if (/"material":"(?:No especificado|Not specified|Por confirmar|To be confirmed)"/i.test(html)) {
+      failures.push(`${url}: unknown material must not be structured as a product attribute`);
+    }
     if (!html.includes('hreflang="es"') || !html.includes('hreflang="en"')) failures.push(`${url}: missing language alternates`);
     if (/href="#[a-z]/i.test(html)) failures.push(`${url}: broken fragment under base URL`);
     if (parsed.pathname.includes('/b2c/') && /request-loader\.min\.js|id="productContact"/.test(html)) failures.push(`${url}: consumer order/contact controls leaked`);
