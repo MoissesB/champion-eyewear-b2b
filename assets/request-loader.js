@@ -11,7 +11,7 @@
 
     loading = new Promise((resolve, reject) => {
       const script = document.createElement('script');
-      script.src = './assets/request.min.js?v=request-analytics-20261229-direct2';
+      script.src = './assets/request.min.js?v=thanks-20261230';
       script.async = true;
       script.onload = () => {
         ready = true;

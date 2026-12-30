@@ -62,6 +62,7 @@ for (const [id, audience, language, section] of [
   const brand = { href: '' };
   const nav = [{ href: '', hash: '' }, { href: '', hash: '#monturas' }];
   const document = {
+    body: { dataset: {} },
     querySelector: (selector) => selector === '.back-control' ? back : brand,
     querySelectorAll: () => nav,
   };

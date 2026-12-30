@@ -106,6 +106,7 @@ for (const language of ['es', 'en']) {
     html = html.replace('</main>', `<section class="section catalog-index-section" aria-labelledby="catalogIndexTitle"><div class="container"><h2 id="catalogIndexTitle">${indexHeading}</h2><p>${indexIntro}</p><p><a href="${opticalUrl}">${english ? 'Explore Champion optical frames' : 'Explorar monturas ópticas Champion'}</a> · <a href="${sunUrl}">${english ? 'Explore Champion sunglasses' : 'Explorar gafas de sol Champion'}</a></p><details><summary>${english ? 'Browse the 140 references' : 'Explorar las 140 referencias'}</summary><div class="catalog-index-links">${modelLinks}</div></details></div></section>\n</main>`);
 
     html = html.replace(/href="\.\.\/\.\.\/blog\.html"/g, `href="../../blog.html?audience=${profile}&amp;lang=${language}"`);
+    if (!personal) html = html.replace(/(assets\/audience\.min\.js\?v=)[^"]+/g, '$1thanks-20261230');
     if (personal) html = html.replace(/assets\/bootstrap\.min\.js\?v=[^"]+/g, 'assets/bootstrap.min.js?v=b2c-20261230');
     if (personal) html = html.replace(/\s*<a href="\.\.\/\.\.\/clientes\/" data-portal-nav>[^<]*<\/a>/g, '');
     else if (english) html = html.replace(/(<a href="\.\.\/\.\.\/clientes\/" data-portal-nav>)[^<]*/g, '$1Resources for optical stores');

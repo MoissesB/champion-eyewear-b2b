@@ -3,7 +3,7 @@
 
   if (document.documentElement.hasAttribute('data-champion-review')) return;
 
-  const VERSION = 'audience-analytics-20261229-direct2';
+  const VERSION = 'thanks-20261230';
   const PROFILE_KEY = 'champion-audience-profile-v1';
   const B2C_PROFILE_KEY = 'champion-b2c-profile-v1';
   const B2B_PROFILE_KEY = 'champion-b2b-profile-v1';

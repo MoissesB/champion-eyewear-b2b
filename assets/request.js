@@ -15,21 +15,19 @@
   const requiredFields = ['name', 'company', 'optical', 'email', 'phoneCountryCode', 'phone', 'city', 'country'];
   let toastTimer;
   let lastFocused;
-  let pdfLibraryPromise;
   let pdfBusy = false;
+  let sending = false;
   let promoDraft = '';
   let promoFeedback = '';
 
   const copy = {
     es: {
-      fab: 'Mi pedido', fabAria: 'Abrir mi pedido Champion', kicker: 'Selección profesional', title: 'Pedido Champion para revisión', intro: 'Seleccione todos los productos y cantidades. Innova revisará la óptica, confirmará disponibilidad, realizará el cobro y coordinará el envío.', close: 'Cerrar pedido', requestNumber: 'Pedido', references: 'referencias', reference: 'referencia', units: 'piezas', unit: 'pieza', minimum: 'Mínimo 24 piezas', ready: 'La selección ya cumple el mínimo de 24 piezas.', remaining: 'Faltan {count} piezas para completar el mínimo de 24 piezas.', quantity: 'Cantidad', remove: 'Quitar', emptyTitle: 'Todavía no ha seleccionado productos.', emptyText: 'Vaya al catálogo, abra una montura o lente de sol y pulse “Añadir a mi pedido”. Puede combinar modelos hasta llegar a 24 piezas.', goCatalog: 'Ir a seleccionar productos', clientTitle: 'Datos de la óptica', clientIntro: 'Complete todos los campos obligatorios. Estos datos se incluirán en el PDF para su óptica e Innova.', name: 'Nombre y apellido', company: 'Empresa / razón social', optical: 'Nombre de la óptica', email: 'Correo profesional', phonePrefix: 'Prefijo internacional', phone: 'Número telefónico', city: 'Ciudad', country: 'País o región', notes: 'Observaciones', namePh: 'Nombre del contacto', companyPh: 'Razón social', opticalPh: 'Nombre comercial', emailPh: 'nombre@empresa.com', phonePh: 'Número sin prefijo', cityPh: 'Ciudad', countryPh: 'País o región', notesPh: 'Surtido, fecha requerida o comentarios…', requiredHelp: 'Para habilitar el envío faltan: {fields}.', invalidEmail: 'Escriba un correo profesional válido.', invalidPhone: 'Selecciona un prefijo y escribe un número telefónico válido.', readyHelp: 'Pedido completo y listo para enviar.', pdf: 'Descargar PDF de mi pedido', emailAction: 'Enviar solicitud con PDF', actionNote: 'Innova y su óptica recibirán una copia del PDF por correo.', noItems: 'Seleccione productos antes de continuar.', incomplete: 'Complete los datos obligatorios y llegue a 24 piezas.', pdfDownloaded: 'PDF del pedido descargado', pdfUnavailable: 'No se pudo generar el PDF. Inténtelo de nuevo.',
-      missingNames: { name: 'nombre', company: 'empresa', optical: 'óptica', email: 'correo', phoneCountryCode: 'prefijo internacional', phone: 'número telefónico', city: 'ciudad', country: 'país' },
-      pdfTitle: 'PEDIDO CHAMPION PARA REVISIÓN', pdfFor: 'Documento para la óptica', clientData: 'DATOS DEL CLIENTE', selection: 'PRODUCTOS DEL PEDIDO', summary: 'RESUMEN DEL PEDIDO', referenceTitle: 'SIGUIENTES PASOS', totalReferences: 'Referencias', totalUnits: 'Piezas', minimumLabel: 'Mínimo inicial', finalNote: 'Innova revisará la óptica y la disponibilidad, realizará el cobro y coordinará el envío con el cliente. No se ofrece envío gratuito. Este documento no es una factura ni un pedido confirmado.', model: 'Modelo', color: 'Color', sku: 'SKU', collection: 'Colección', material: 'Material', measurements: 'Medidas', page: 'Página'
+      fab: 'Mi pedido', fabAria: 'Abrir mi pedido Champion', kicker: 'Selección profesional', title: 'Solicitud profesional Champion', intro: 'Seleccione todos los productos y cantidades. Nuestro equipo comercial revisará la disponibilidad y las condiciones de tu selección.', close: 'Cerrar pedido', requestNumber: 'Selección', references: 'referencias', reference: 'referencia', units: 'piezas', unit: 'pieza', minimum: 'Mínimo 24 piezas', ready: 'La selección ya cumple el mínimo de 24 piezas.', remaining: 'Faltan {count} piezas para completar el mínimo de 24 piezas.', quantity: 'Cantidad', remove: 'Quitar', emptyTitle: 'Todavía no ha seleccionado productos.', emptyText: 'Vaya al catálogo, abra una montura o lente de sol y pulse “Añadir a mi pedido”. Puede combinar modelos hasta llegar a 24 piezas.', goCatalog: 'Ir a seleccionar productos', clientTitle: 'Datos de la óptica', clientIntro: 'Complete todos los campos obligatorios. Estos datos se incluirán en el PDF para su óptica e Innova.', name: 'Nombre y apellido', company: 'Empresa / razón social', optical: 'Nombre de la óptica', email: 'Correo profesional', phonePrefix: 'Prefijo internacional', phone: 'Número telefónico', city: 'Ciudad', country: 'País o región', notes: 'Observaciones', namePh: 'Nombre del contacto', companyPh: 'Razón social', opticalPh: 'Nombre comercial', emailPh: 'nombre@empresa.com', phonePh: 'Número sin prefijo', cityPh: 'Ciudad', countryPh: 'País o región', notesPh: 'Surtido, fecha requerida o comentarios…', requiredHelp: 'Para habilitar el envío faltan: {fields}.', invalidEmail: 'Escriba un correo profesional válido.', invalidPhone: 'Selecciona un prefijo y escribe un número telefónico válido.', readyHelp: 'Pedido completo y listo para enviar.', pdf: 'Descargar PDF de mi selección', emailAction: 'Enviar solicitud con PDF', actionNote: 'Recibirás una copia de tu selección en el correo indicado. Nuestro equipo comercial se pondrá en contacto contigo.', noItems: 'Seleccione productos antes de continuar.', incomplete: 'Complete los datos obligatorios y llegue a 24 piezas.', pdfDownloaded: 'PDF del pedido descargado', pdfUnavailable: 'No se pudo generar el PDF. Inténtelo de nuevo.',
+      missingNames: { name: 'nombre', company: 'empresa', optical: 'óptica', email: 'correo', phoneCountryCode: 'prefijo internacional', phone: 'número telefónico', city: 'ciudad', country: 'país' }
     },
     en: {
-      fab: 'My order', fabAria: 'Open my Champion order', kicker: 'Professional selection', title: 'Champion order for review', intro: 'Select all products and quantities. Innova will review the optical store, confirm availability, process payment and coordinate shipping.', close: 'Close order', requestNumber: 'Order', references: 'references', reference: 'reference', units: 'pieces', unit: 'piece', minimum: '24-piece minimum', ready: 'The selection meets the 24-piece minimum.', remaining: '{count} more pieces are needed to reach the 24-piece minimum.', quantity: 'Quantity', remove: 'Remove', emptyTitle: 'You have not selected any products yet.', emptyText: 'Go to the catalog, open an optical frame or sunglass and click “Add to my order”. You may combine models until you reach 24 pieces.', goCatalog: 'Select products', clientTitle: 'Optical-store details', clientIntro: 'Complete every required field. These details will appear in the PDF for your optical store and Innova.', name: 'Full name', company: 'Company / legal name', optical: 'Optical-store name', email: 'Professional email', phonePrefix: 'International prefix', phone: 'Phone number', city: 'City', country: 'Country or region', notes: 'Notes', namePh: 'Contact name', companyPh: 'Legal company name', opticalPh: 'Trading name', emailPh: 'name@company.com', phonePh: 'Number without prefix', cityPh: 'City', countryPh: 'Country or region', notesPh: 'Assortment, required date or comments…', requiredHelp: 'To enable sending, complete: {fields}.', invalidEmail: 'Enter a valid professional email.', invalidPhone: 'Select an international prefix and enter a valid phone number.', readyHelp: 'The complete order is ready to send.', pdf: 'Download my order PDF', emailAction: 'Send request with PDF', actionNote: 'Innova and your optical store will each receive a PDF by email.', noItems: 'Select products before continuing.', incomplete: 'Complete all required details and reach 24 pieces.', pdfDownloaded: 'Order PDF downloaded', pdfUnavailable: 'The PDF could not be generated. Please try again.',
-      missingNames: { name: 'name', company: 'company', optical: 'optical store', email: 'email', phoneCountryCode: 'international prefix', phone: 'phone', city: 'city', country: 'country' },
-      pdfTitle: 'CHAMPION ORDER FOR REVIEW', pdfFor: 'Document for the optical store', clientData: 'CLIENT DETAILS', selection: 'ORDER PRODUCTS', summary: 'ORDER SUMMARY', referenceTitle: 'NEXT STEPS', totalReferences: 'References', totalUnits: 'Pieces', minimumLabel: 'Initial minimum', finalNote: 'Innova will review the optical store and availability, process payment and coordinate shipping with the customer. Free shipping is not offered. This document is not an invoice or a confirmed order.', model: 'Model', color: 'Color', sku: 'SKU', collection: 'Collection', material: 'Material', measurements: 'Measurements', page: 'Page'
+      fab: 'My order', fabAria: 'Open my Champion order', kicker: 'Professional selection', title: 'Champion professional request', intro: 'Select all products and quantities. Our sales team will review availability and terms for your selection.', close: 'Close order', requestNumber: 'Selection', references: 'references', reference: 'reference', units: 'pieces', unit: 'piece', minimum: '24-piece minimum', ready: 'The selection meets the 24-piece minimum.', remaining: '{count} more pieces are needed to reach the 24-piece minimum.', quantity: 'Quantity', remove: 'Remove', emptyTitle: 'You have not selected any products yet.', emptyText: 'Go to the catalog, open an optical frame or sunglass and click “Add to my order”. You may combine models until you reach 24 pieces.', goCatalog: 'Select products', clientTitle: 'Optical-store details', clientIntro: 'Complete every required field. These details will appear in the PDF for your optical store and Innova.', name: 'Full name', company: 'Company / legal name', optical: 'Optical-store name', email: 'Professional email', phonePrefix: 'International prefix', phone: 'Phone number', city: 'City', country: 'Country or region', notes: 'Notes', namePh: 'Contact name', companyPh: 'Legal company name', opticalPh: 'Trading name', emailPh: 'name@company.com', phonePh: 'Number without prefix', cityPh: 'City', countryPh: 'Country or region', notesPh: 'Assortment, required date or comments…', requiredHelp: 'To enable sending, complete: {fields}.', invalidEmail: 'Enter a valid professional email.', invalidPhone: 'Select an international prefix and enter a valid phone number.', readyHelp: 'The complete order is ready to send.', pdf: 'Download my selection as PDF', emailAction: 'Send request with PDF', actionNote: 'We’ll send a copy of your selection to the email address provided. Our sales team will contact you.', noItems: 'Select products before continuing.', incomplete: 'Complete all required details and reach 24 pieces.', pdfDownloaded: 'Order PDF downloaded', pdfUnavailable: 'The PDF could not be generated. Please try again.',
+      missingNames: { name: 'name', company: 'company', optical: 'optical store', email: 'email', phoneCountryCode: 'international prefix', phone: 'phone', city: 'city', country: 'country' }
     }
   };
 
@@ -58,15 +56,15 @@
   }
 
   Object.assign(copy.es, {
-    pending: 'Procesando solicitud…', sent: 'Solicitud registrada. El servicio aceptó las dos copias con PDF.',
-    partial: 'Solicitud registrada. Una o ambas copias están pendientes de confirmación. Consulte con Innova antes de repetirla.',
+    pending: 'Procesando solicitud…', sent: 'Gracias por tu solicitud. Hemos enviado una copia a tu correo.',
+    partial: 'Hemos recibido tu solicitud. El envío del PDF está pendiente de confirmación. Espera antes de volver a enviarla.',
     failed: 'No se pudo confirmar la solicitud. Conserve su selección y vuelva a intentarlo.',
     limit: 'Espere antes de volver a enviar la solicitud.',
     readyHelp: 'Su selección está lista para revisión.'
   });
   Object.assign(copy.en, {
-    pending: 'Processing request…', sent: 'Request registered. The mail service accepted both PDF copies.',
-    partial: 'Request registered. One or both copies are pending confirmation. Check with Innova before repeating this request.',
+    pending: 'Processing request…', sent: 'Thank you for your request. We sent a copy to your email.',
+    partial: 'We received your request. The PDF email is awaiting confirmation. Please wait before resubmitting.',
     failed: 'We could not confirm the request. Keep your selection and try again.',
     limit: 'Please wait before submitting again.',
     readyHelp: 'Your selection is ready for review.'
@@ -228,7 +226,7 @@
       requirements.classList.toggle('is-ready', status.ready);
     }
     requiredFields.forEach((field) => { const input = document.querySelector(`#clientForm [name="${field}"]`); if (input) input.setAttribute('aria-invalid', String((!state.client[field] || (field === 'email' && status.emailInvalid) || ((field === 'phone' || field === 'phoneCountryCode') && status.phoneInvalid)) && input === document.activeElement ? true : false)); });
-    document.querySelectorAll('[data-request-pdf], [data-request-submit]').forEach((button) => { button.disabled = !status.ready; });
+    document.querySelectorAll('[data-request-pdf], [data-request-submit]').forEach((button) => { button.disabled = !status.ready || sending || pdfBusy; });
   }
 
   function bindEvents() {
@@ -298,216 +296,105 @@
   function updateQuantity(id, quantity) { if (!productMap.has(id)) return; state.items[id] = Math.max(1, Math.min(9999, Number(quantity) || 1)); saveState(); render(); }
   function guardReady() { const status = readiness(); if (status.ready) return status; showToast(status.entries.length ? (status.special ? tr('promoIncomplete') : tr('incomplete')) : tr('noItems')); return null; }
 
-  function slugCompany() { return (state.client.optical || state.client.company || 'cliente').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'cliente'; }
-  function pdfFileName() { return `${state.orderNumber}-champion-${slugCompany()}.pdf`; }
   function triggerDownload(blob, name) { const link = document.createElement('a'); const url = URL.createObjectURL(blob); link.href = url; link.download = name; document.body.appendChild(link); link.click(); link.remove(); setTimeout(() => URL.revokeObjectURL(url), 1800); }
 
-  function ensurePdfLibrary() {
-    if (window.jspdf?.jsPDF) return Promise.resolve();
-    if (pdfLibraryPromise) return pdfLibraryPromise;
-    pdfLibraryPromise = new Promise((resolve, reject) => {
-      const script = document.createElement('script');
-      script.src = new URL('assets/vendor/jspdf.umd.min.js', siteBase).href;
-      script.async = true;
-      script.dataset.jspdfLoader = 'true';
-      script.onload = () => (window.jspdf?.jsPDF ? resolve() : reject(new Error('jsPDF no está disponible')));
-      script.onerror = () => {
-        pdfLibraryPromise = null;
-        reject(new Error('No se pudo cargar jsPDF'));
-      };
-      document.head.appendChild(script);
-    });
-    return pdfLibraryPromise;
+  const endpoint = 'https://meta.champion-innova.com/api/champion-request';
+
+  async function prepareAttempt() {
+    const items = selectedEntries().map(({ product, quantity }) => ({ id: product.id, quantity }));
+    const client = { ...state.client, phone: fullClientPhone() };
+    const payload = { items, client, lang: lang(), specialCode: state.specialCode };
+    const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(JSON.stringify(payload)));
+    const key = 'champion-request-v2:' + Array.from(new Uint8Array(digest)).join('-');
+    const attempt = JSON.parse(localStorage.getItem(key) || 'null') || { id: crypto.randomUUID() };
+    localStorage.setItem(key, JSON.stringify(attempt));
+    const session = sessionStorage.getItem('champion-session') || crypto.randomUUID();
+    sessionStorage.setItem('champion-session', session);
+    return { key, attempt, payload: { ...payload, id: attempt.id, session } };
   }
 
-  function trimmedCanvas(sourceCanvas, background = [255, 255, 255]) {
-    const context = sourceCanvas.getContext('2d', { willReadFrequently: true });
-    const { width, height } = sourceCanvas; const pixels = context.getImageData(0, 0, width, height).data;
-    let left = width; let top = height; let right = -1; let bottom = -1; const tolerance = 10;
-    for (let y = 0; y < height; y += 1) {
-      for (let x = 0; x < width; x += 1) {
-        const offset = (y * width + x) * 4;
-        if (pixels[offset + 3] < 16) continue;
-        const differs = Math.max(Math.abs(pixels[offset] - background[0]), Math.abs(pixels[offset + 1] - background[1]), Math.abs(pixels[offset + 2] - background[2])) > tolerance;
-        if (!differs) continue;
-        left = Math.min(left, x); top = Math.min(top, y); right = Math.max(right, x); bottom = Math.max(bottom, y);
-      }
-    }
-    if (right < left || bottom < top) return sourceCanvas;
-    const contentWidth = right - left + 1; const contentHeight = bottom - top + 1;
-    const padX = Math.max(6, Math.round(contentWidth * 0.04)); const padY = Math.max(6, Math.round(contentHeight * 0.06));
-    left = Math.max(0, left - padX); top = Math.max(0, top - padY); right = Math.min(width - 1, right + padX); bottom = Math.min(height - 1, bottom + padY);
-    const result = document.createElement('canvas'); result.width = right - left + 1; result.height = bottom - top + 1;
-    const resultContext = result.getContext('2d'); resultContext.fillStyle = '#ffffff'; resultContext.fillRect(0, 0, result.width, result.height); resultContext.drawImage(sourceCanvas, left, top, result.width, result.height, 0, 0, result.width, result.height);
+  async function requestDocument(payload, action) {
+    const response = await fetch(mailPreview ? '/__preview/request' : endpoint, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store',
+      body: JSON.stringify({ ...payload, action }), signal: AbortSignal.timeout(60000)
+    });
+    const reply = await response.json();
+    if (!response.ok || reply.ok !== true) throw Error(reply.error === 'try_later' ? 'limit' : 'failed');
+    const result = reply.result;
+    if (!/^CH-\d{8}-[A-F0-9]{12}$/.test(result?.reference || '') ||
+        !result.reference.endsWith(payload.id.replace(/-/g, '').slice(0, 12).toUpperCase())) throw Error('failed');
     return result;
   }
 
-  async function imageData(relativePath, background = '#ffffff', trim = false) {
-    return new Promise((resolve, reject) => {
-      const image = new Image(); image.decoding = 'async'; image.onload = () => {
-        const max = 1000; const scale = Math.min(1, max / Math.max(image.naturalWidth, image.naturalHeight)); const canvas = document.createElement('canvas'); canvas.width = Math.max(1, Math.round(image.naturalWidth * scale)); canvas.height = Math.max(1, Math.round(image.naturalHeight * scale)); const context = canvas.getContext('2d'); context.fillStyle = background; context.fillRect(0, 0, canvas.width, canvas.height); context.drawImage(image, 0, 0, canvas.width, canvas.height); const output = trim ? trimmedCanvas(canvas) : canvas; resolve(output.toDataURL('image/jpeg', 0.88));
-      }; image.onerror = reject; image.src = new URL(relativePath, siteBase).href;
-    });
-  }
-
-  async function pdfBlob() {
-    await ensurePdfLibrary();
-    if (!window.jspdf?.jsPDF) throw new Error('jsPDF no está disponible');
-    const { jsPDF } = window.jspdf; const doc = new jsPDF({ unit: 'mm', format: 'a4', compress: true }); const width = 210; const height = 297; const margin = 15;
-    const entries = selectedEntries(); const units = totalUnits(entries); const localized = entries.map((entry) => ({ ...entry, product: i18n.localizeProduct(entry.product) }));
-    setPdfProgress('pdfProgressImages');
-    const [championLogo, innovaLogo, ...thumbs] = await Promise.all([imageData('./assets/images/brand/champion-header.png'), imageData('./assets/images/brand/innova-logo.png'), ...localized.map(({ product }) => imageData(`./${product.cover}`, '#ffffff', true).catch(() => null))]);
-    setPdfProgress('pdfProgressBuilding');
-    await new Promise((resolve) => requestAnimationFrame(() => setTimeout(resolve, 0)));
-    const addContainedImage = (data, x, y, boxWidth, boxHeight) => {
-      const properties = doc.getImageProperties(data); const sourceWidth = Number(properties.width) || boxWidth; const sourceHeight = Number(properties.height) || boxHeight;
-      const scale = Math.min(boxWidth / sourceWidth, boxHeight / sourceHeight); const drawWidth = sourceWidth * scale; const drawHeight = sourceHeight * scale;
-      doc.addImage(data, 'JPEG', x + (boxWidth - drawWidth) / 2, y + (boxHeight - drawHeight) / 2, drawWidth, drawHeight);
-    };
-    const addHeader = () => { doc.setFillColor(248, 249, 252); doc.rect(0, 0, width, 29, 'F'); addContainedImage(championLogo, margin, 7, 65, 13); addContainedImage(innovaLogo, 154, 6, 40, 15); doc.setDrawColor(209, 18, 43); doc.setLineWidth(1.2); doc.line(0, 29, width, 29); };
-    const addFooter = () => { doc.setDrawColor(224, 227, 235); doc.setLineWidth(0.3); doc.line(margin, height - 14, width - margin, height - 14); doc.setFont('helvetica', 'normal'); doc.setFontSize(7.5); doc.setTextColor(102, 112, 133); doc.text(`${state.orderNumber} · ${catalog.contact.email} · innova-eyewear.com`, margin, height - 8); };
-    const sectionTitle = (text, y) => { doc.setFont('helvetica', 'bold'); doc.setFontSize(9); doc.setTextColor(28, 38, 89); doc.text(text, margin, y); doc.setDrawColor(28, 38, 89); doc.line(margin, y + 2, width - margin, y + 2); };
-    addHeader(); doc.setTextColor(28, 38, 89); doc.setFont('helvetica', 'bold'); doc.setFontSize(22); doc.text(tr('pdfTitle'), margin, 43); doc.setFontSize(9); doc.setTextColor(102, 112, 133); doc.text(`${tr('requestNumber')}: ${state.orderNumber}`, margin, 49); doc.text(`${tr('pdfFor')}: ${state.client.optical}`, margin, 54);
-    sectionTitle(tr('clientData'), 65); doc.setFont('helvetica', 'normal'); doc.setFontSize(8.8); doc.setTextColor(31, 36, 50);
-    const clientLines = [[tr('name'), state.client.name], [tr('company'), state.client.company], [tr('optical'), state.client.optical], [tr('email'), state.client.email], [tr('phone'), fullClientPhone()], [`${tr('city')} / ${tr('country')}`, `${state.client.city}, ${state.client.country}`]];
-    clientLines.forEach(([label, value], index) => { const x = index % 2 === 0 ? margin : 108; const y = 72 + Math.floor(index / 2) * 10; doc.setFont('helvetica', 'bold'); doc.setFontSize(7); doc.setTextColor(102, 112, 133); doc.text(`${label}:`, x, y); doc.setFont('helvetica', 'normal'); doc.setFontSize(8.8); doc.setTextColor(31, 36, 50); doc.text(doc.splitTextToSize(value, 78)[0] || '', x, y + 4.5); });
-    sectionTitle(tr('summary'), 106); const summaryY = 114; const boxes = [[tr('totalReferences'), String(entries.length)], [tr('totalUnits'), String(units)], specialOrderEnabled() ? [tr('promoSpecial'), tr('promoExempt')] : [tr('minimumLabel'), `${MINIMUM_UNITS}`]];
-    boxes.forEach(([label, value], index) => { const x = margin + index * 45.2; doc.setFillColor(index === 2 ? 238 : 246, index === 2 ? 242 : 247, index === 2 ? 255 : 250); doc.roundedRect(x, summaryY, 41, 20, 2, 2, 'F'); doc.setFont('helvetica', 'normal'); doc.setFontSize(6.8); doc.setTextColor(102, 112, 133); doc.text(label, x + 3, summaryY + 6); doc.setFont('helvetica', 'bold'); doc.setFontSize(12); doc.setTextColor(28, 38, 89); doc.text(value, x + 3, summaryY + 15); });
-    sectionTitle(tr('selection'), 141); let y = 148;
-    localized.forEach(({ product, quantity }, index) => {
-      if (y > 254) { addFooter(); doc.addPage(); addHeader(); sectionTitle(tr('selection'), 40); y = 47; }
-      doc.setDrawColor(226, 229, 236); doc.setFillColor(252, 252, 253); doc.roundedRect(margin, y, width - margin * 2, 30, 2, 2, 'FD');
-      if (thumbs[index]) addContainedImage(thumbs[index], margin + 2, y + 3, 38, 24);
-      doc.setFont('helvetica', 'bold'); doc.setFontSize(12); doc.setTextColor(28, 38, 89); doc.text(product.displayModel, margin + 44, y + 8);
-      doc.setFont('helvetica', 'normal'); doc.setFontSize(7.4); doc.setTextColor(74, 85, 105); doc.text(`${tr('sku')}: ${product.sku}`, margin + 44, y + 14); doc.text(`${tr('color')}: ${doc.splitTextToSize(product.color, 62)[0]}`, margin + 44, y + 19); doc.text(`${tr('collection')}: ${product.collection}`, margin + 44, y + 24);
-      doc.setFont('helvetica', 'bold'); doc.setFontSize(8); doc.setTextColor(28, 38, 89); doc.text(`${tr('quantity')}: ${quantity}`, width - margin - 31, y + 10); doc.setFont('helvetica', 'normal'); doc.setFontSize(7); doc.setTextColor(102, 112, 133); doc.text(doc.splitTextToSize(`${tr('material')}: ${product.material}`, 29), width - margin - 31, y + 16);
-      y += 34;
-    });
-    if (state.client.notes) { if (y > 245) { addFooter(); doc.addPage(); addHeader(); y = 42; } sectionTitle(tr('notes'), y); doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5); doc.setTextColor(74, 85, 105); doc.text(doc.splitTextToSize(state.client.notes, width - margin * 2), margin, y + 8); y += 24; }
-    if (y > 250) { addFooter(); doc.addPage(); addHeader(); y = 43; }
-    doc.setFillColor(255, 246, 247); doc.roundedRect(margin, y, width - margin * 2, 26, 2, 2, 'F'); doc.setFont('helvetica', 'bold'); doc.setFontSize(8); doc.setTextColor(209, 18, 43); doc.text(specialOrderEnabled() ? tr('promoSpecial') : tr('referenceTitle'), margin + 4, y + 7); doc.setFont('helvetica', 'normal'); doc.setTextColor(74, 85, 105); doc.setFontSize(7.8); doc.text(doc.splitTextToSize(tr('finalNote'), width - margin * 2 - 8), margin + 4, y + 13);
-    const pages = doc.getNumberOfPages(); for (let page = 1; page <= pages; page += 1) { doc.setPage(page); addFooter(); doc.setFont('helvetica', 'normal'); doc.setFontSize(7); doc.setTextColor(102, 112, 133); doc.text(`${tr('page')} ${page}/${pages}`, width - margin - 18, height - 8); }
-    return doc.output('blob');
-  }
-
-  async function downloadPdf(announce = true, save = true) {
-    if (!guardReady() || pdfBusy) return null;
+  async function downloadPdf() {
+    if (sending || pdfBusy || !guardReady()) return;
+    if (mailPreview && !/@example\.invalid$/.test(state.client.email)) return;
     pdfBusy = true;
     const dialog = pdfProgressDialog();
     dialog.querySelector('#requestPdfProgressTitle').textContent = tr('pdfProgressTitle');
-    dialog.querySelector('[role="progressbar"]').setAttribute('aria-label', tr('pdfProgressBarLabel'));
-    setPdfProgress('pdfProgressLibrary');
+    setPdfProgress('pdfProgressBuilding');
     dialog.showModal();
     try {
-      await new Promise((resolve) => requestAnimationFrame(() => setTimeout(resolve, 0)));
-      const blob = await pdfBlob();
-      if (save) triggerDownload(blob, pdfFileName());
-      if (announce) showToast(tr('pdfDownloaded'));
-      return blob;
-    } catch (error) {
-      console.error(error);
+      const { payload } = await prepareAttempt();
+      const result = await requestDocument(payload, 'champion.document');
+      if (result.pdf !== 'ready' || !result.document?.startsWith('JVBERi0')) throw Error('pdf');
+      const data = Uint8Array.from(atob(result.document), c => c.charCodeAt(0));
+      triggerDownload(new Blob([data], { type: 'application/pdf' }), result.reference + '.pdf');
+      showToast(tr('pdfDownloaded'));
+    } catch {
       showToast(tr('pdfUnavailable'));
-      return null;
     } finally {
       dialog.close();
       pdfBusy = false;
     }
   }
 
-  async function previewEmail() {
-    const status = guardReady();
-    if (!status || pdfBusy) return;
-    const receipt = document.getElementById('mailReceipt');
-    receipt.hidden = false;
-    const email = state.client.email.trim().toLowerCase();
-    if (!/^[a-z0-9-]+@example\.invalid$/.test(email)) {
-      receipt.textContent = tr('invalidPreview');
-      return;
+  function showThanks(language, reference) {
+    const target = new URL(language === 'es' ? '/es/b2b/gracias/' : '/en/b2b/thank-you/', siteBase);
+    const originParams = new URLSearchParams(location.search);
+    for (const [key, value] of originParams) {
+      if (/^(utm_(source|medium|campaign|content|term|id)|gclid|gbraid|wbraid|champion_ad_model)$/i.test(key)) {
+        target.searchParams.append(key, value);
+      }
     }
-    const items = status.entries.map(({ product, quantity }) => ({ id: product.id, quantity }));
-    const snapshot = JSON.stringify([state, lang()]);
-    const id = state.orderNumber;
-    const language = lang();
-    const specialCode = state.specialCode;
-    receipt.textContent = '';
-    const revision = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(snapshot));
-    const blob = await downloadPdf(false, false);
-    if (!blob || snapshot !== JSON.stringify([state, lang()])) return;
-    const pdf = await new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onload = () => resolve(reader.result.split(',')[1]);
-      reader.onerror = reject;
-      reader.readAsDataURL(blob);
-    });
-    const response = await fetch('/__preview/request', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        id, email, items, lang: language, specialCode, pdf,
-        revision: Array.from(new Uint8Array(revision))
-      })
-    });
-    if (snapshot !== JSON.stringify([state, lang()])) return;
-    if (response.status === 409) {
-      receipt.textContent = tr('conflict');
-      return;
-    }
-    if (!response.ok) throw Error('capture');
-    const result = await response.json();
-    if (result.preview !== true || result.id !== state.orderNumber) throw Error('receipt');
-    const complete = result.team === 'captured' && result.customer === 'captured';
-    receipt.textContent = tr(complete ? 'captured' : 'uncertain') + ' ' + result.id;
-    receipt.scrollIntoView({ block: 'nearest' });
+    const model = location.pathname.match(/\/modelos\/([a-z0-9-]+)\//)?.[1] || originParams.get('id');
+    sessionStorage.setItem('champion-thanks', JSON.stringify({
+      reference, language, model: productMap.has(model) ? model : null
+    }));
+    location.assign(target.href);
   }
 
-let sending = false;
   async function submitRequest() {
     if (sending || pdfBusy || !guardReady()) return;
-    const receipt = document.getElementById('mailReceipt');
-    const feedback = receipt;
+    const feedback = document.getElementById('mailReceipt');
     const button = document.querySelector('[data-request-submit]');
     sending = button.disabled = true;
     feedback.hidden = false;
     feedback.textContent = tr('pending');
     try {
-      if (mailPreview) return await previewEmail();
-      const items = selectedEntries().map(({ product, quantity }) => ({ id: product.id, quantity }));
-      const client = { ...state.client, phone: fullClientPhone() };
-      const payload = { items, client, lang: lang(), specialCode: state.specialCode };
-      const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(JSON.stringify(payload)));
-      const key = 'champion-request-v2:' + Array.from(new Uint8Array(digest)).join('-');
-      const attempt = JSON.parse(localStorage.getItem(key) || 'null') || { id: crypto.randomUUID() };
-      localStorage.setItem(key, JSON.stringify(attempt));
+      if (mailPreview && !/@example\.invalid$/.test(state.client.email)) {
+        feedback.textContent = tr('invalidPreview');
+        return;
+      }
+      const { key, attempt, payload } = await prepareAttempt();
       if (attempt.receipt) {
-        receipt.textContent = attempt.receipt;
-        receipt.hidden = false;
+        feedback.textContent = attempt.complete ? tr('sent') : tr('partial');
         return;
       }
-      const session = sessionStorage.getItem('champion-session') || crypto.randomUUID();
-      sessionStorage.setItem('champion-session', session);
-      const response = await fetch('https://meta.champion-innova.com/api/champion-request', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store',
-        body: JSON.stringify({ ...payload, id: attempt.id, action: 'champion.submit', session }),
-        signal: AbortSignal.timeout(60000)
-      });
-      const reply = await response.json();
-      if (!reply.ok) {
-        feedback.textContent = tr(reply.error === 'try_later' ? 'limit' : 'failed');
-        return;
-      }
-      const result = reply.result;
-      if (!response.ok || !result.reference) throw Error('missing receipt');
+      const result = await requestDocument(payload, 'champion.submit');
       const complete = result.pdf === 'ready' && result.team === 'accepted' && result.customer === 'accepted';
-      attempt.receipt = tr(complete ? 'sent' : 'partial') + ' ' + result.reference;
+      attempt.receipt = result.reference;
+      attempt.complete = complete;
       localStorage.setItem(key, JSON.stringify(attempt));
-      receipt.hidden = false;
-      receipt.textContent = attempt.receipt;
-      receipt.scrollIntoView({ block: 'nearest' });
-    } catch {
-      feedback.textContent = tr('failed');
+      feedback.textContent = tr(complete ? 'sent' : 'partial');
+      if (complete && !mailPreview) showThanks(payload.lang, result.reference);
+      else feedback.scrollIntoView({ block: 'nearest' });
+    } catch (error) {
+      feedback.textContent = tr(error.message === 'limit' ? 'limit' : 'failed');
     } finally {
-      sending = button.disabled = false;
+      sending = false;
+      button.disabled = !readiness().ready;
     }
   }
 

@@ -423,10 +423,10 @@ if (Test-Path -LiteralPath $homeScriptPath -PathType Leaf) {
 $requestPath = Join-Path $repoRoot "assets/request.js"
 if (Test-Path -LiteralPath $requestPath -PathType Leaf) {
   $requestText = [System.IO.File]::ReadAllText($requestPath, $utf8)
-  foreach ($requiredPattern in @('MINIMUM_UNITS\s*=\s*24', 'data-request-pdf', 'data-request-submit', 'champion.submit', 'orderNumber', 'innova-logo\.png', 'addContainedImage', 'trimmedCanvas', 'pdfFileName\(\)', 'phoneCountryCode', 'renderPhoneField', 'renderCountryCombobox', 'normalizeCountryCode', 'validPhoneWithPrefix', 'fullClientPhone')) {
+  foreach ($requiredPattern in @('MINIMUM_UNITS\s*=\s*24', 'data-request-pdf', 'data-request-submit', 'champion.submit', 'orderNumber', 'champion.document', 'requestDocument', 'showThanks', 'champion-thanks', 'phoneCountryCode', 'renderPhoneField', 'renderCountryCombobox', 'normalizeCountryCode', 'validPhoneWithPrefix', 'fullClientPhone')) {
     if ($requestText -notmatch $requiredPattern) { $failures.Add("assets/request.js: falta requisito $requiredPattern") | Out-Null }
   }
-  if ($requestText -notmatch 'ensurePdfLibrary' -or $requestText -notmatch 'jspdf\.umd\.min\.js') { $failures.Add("assets/request.js: falta la carga diferida del generador PDF") | Out-Null }
+  if ($requestText -notmatch 'pdf.*ready' -or $requestText -notmatch 'customer.*accepted' -or $requestText -notmatch 'team.*accepted') { $failures.Add("assets/request.js: falta la confirmación de la solicitud") | Out-Null }
 }
 
 $audiencePath = Join-Path $repoRoot "assets/audience.js"

@@ -119,6 +119,7 @@ for (const language of ['es', 'en']) {
           `<section class="product-layout" id="productRoot" aria-live="polite">${info.staticBody}</section>`)
         .replace(/href="\.\/index\.html/g, `href="./${language}/${profile}/`)
         .replace(/href="#([a-zA-Z][a-zA-Z0-9-]*)"/g, `href="./${language}/${profile}/modelos/${product.id}/#$1"`);
+      if (profile === 'b2b') html = html.replace(/(assets\/(?:audience|request-loader)\.min\.js\?v=)[^"]+/g, '$1thanks-20261230');
       html = html.split(/\r?\n/).map((line) => line.trimEnd()).join('\n');
       if (!html.includes(`data-product-id="${product.id}"`) || !html.includes(`href="${info.url}"`)) {
         throw new Error(`Invalid generated product page: ${language}/${profile}/${product.id}`);
